@@ -51,6 +51,10 @@ int main() {
     fill(res_arr_ijk, 0.0);
     fill(res_arr_ikj, 0.0);
 
+    // warmup run for matmul_naive_ijk
+    matmul_naive_ijk(inp_arr1, inp_arr2, res_arr_ijk, n);
+    fill(res_arr_ijk, 0.0);
+
     auto start_ijk = std::chrono::steady_clock::now();
     matmul_naive_ijk(inp_arr1, inp_arr2, res_arr_ijk, n);
     auto end_ijk = std::chrono::steady_clock::now();
@@ -60,7 +64,12 @@ int main() {
         double gflop_per_sec_ijk = 2.0 * n * n * n / (ms_ijk / 1000.0) / 1e9;
 
         std::cout << "GFLOP/s for matmul_naive_ijk is " << gflop_per_sec_ijk << '\n';
-    }
+        std::cout << "matmul_naive_ijk took " << ms_ijk << "ms to complete the run." << '\n';
+    } else { std::cerr << "ijk check FAILED — timing discarded\n"; }
+
+    // warmup run for matmul_naive_ikj
+    matmul_naive_ikj(inp_arr1, inp_arr2, res_arr_ikj, n);
+    fill(res_arr_ikj, 0.0);
 
     auto start_ikj = std::chrono::steady_clock::now();
     matmul_naive_ikj(inp_arr1, inp_arr2, res_arr_ikj, n);
@@ -71,7 +80,8 @@ int main() {
         double gflop_per_sec_ikj = 2.0 * n * n * n / (ms_ikj / 1000.0) / 1e9;
 
         std::cout << "GFLOP/s for matmul_naive_ikj is " << gflop_per_sec_ikj << '\n';
-    }
+        std::cout << "matmul_naive_ikj took " << ms_ikj << "ms to complete the run." << '\n';
+    } else { std::cerr << "ikj check FAILED — timing discarded\n"; }
 
     return 0;
 
