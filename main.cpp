@@ -39,6 +39,15 @@ bool check(const std::vector<float>& res_arr, float value) {
     return true;
 }
 
+void print_matrix(const std::vector<float>& mat, int rows, int cols) {
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < cols; ++j) {
+            std::cout << mat.at(i * cols + j) << " ";
+        }
+        std::cout << '\n';
+    }
+}
+
 int main() {
     int n = 512;
     std::vector<float> inp_arr1(n * n);
